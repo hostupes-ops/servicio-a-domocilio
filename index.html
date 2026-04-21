@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Studio Calulu — Cejas & Pestañas a Domicilio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FAF7F2;
+    --warm: #F2EBE0;
+    --sand: #E8DDD0;
+    --mocha: #B08D72;
+    --dark-mocha: #7A5C42;
+    --espresso: #3A2418;
+    --gold: #C9A96E;
+    --gold-light: #E8D5A3;
+    --text: #2C1A10;
+    --text-soft: #8A6A52;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+background: var(–cream);
+color: var(–text);
+font-family: ‘Jost’, sans-serif;
+font-weight: 300;
+overflow-x: hidden;
+}
+
+/* ── CURSOR ── */
+body { cursor: none; }
+#cursor {
+width: 10px; height: 10px;
+background: var(–gold);
+border-radius: 50%;
+position: fixed;
+top: 0; left: 0;
+pointer-events: none;
+z-index: 9999;
+transition: transform 0.15s ease, width 0.2s, height 0.2s;
+mix-blend-mode: multiply;
+}
+#cursor-ring {
+width: 36px; height: 36px;
+border: 1px solid var(–mocha);
+border-radius: 50%;
+position: fixed;
+top: 0; left: 0;
+pointer-events: none;
+z-index: 9998;
+transition: transform 0.35s cubic-bezier(.25,.46,.45,.94), width 0.3s, height 0.3s, border-color 0.2s;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before {
+content: ‘’;
+position: fixed;
+inset: 0;
+background-image: url(“data:image/svg+xml,%3Csvg viewBox=‘0 0 256 256’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cfilter id=‘noise’%3E%3CfeTurbulence type=‘fractalNoise’ baseFrequency=‘0.9’ numOctaves=‘4’ stitchTiles=‘stitch’/%3E%3C/filter%3E%3Crect width=‘100%25’ height=‘100%25’ filter=‘url(%23noise)’ opacity=‘0.04’/%3E%3C/svg%3E”);
+pointer-events: none;
+z-index: 0;
+opacity: 0.4;
+}
+
+/* ── NAV ── */
+nav {
+position: fixed;
+top: 0; left: 0; right: 0;
+z-index: 100;
+padding: 24px 48px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+background: linear-gradient(to bottom, var(–cream) 60%, transparent);
+}
+.nav-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.1rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–espresso);
+}
+.nav-links {
+display: flex;
+gap: 36px;
+list-style: none;
+}
+.nav-links a {
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–text-soft);
+text-decoration: none;
+transition: color 0.2s;
+}
+.nav-links a:hover { color: var(–espresso); }
+
+/* ── HERO ── */
+.hero {
+min-height: 100vh;
+display: grid;
+grid-template-columns: 1fr 1fr;
+position: relative;
+overflow: hidden;
+}
+.hero-left {
+display: flex;
+flex-direction: column;
+justify-content: center;
+padding: 120px 64px 80px 80px;
+position: relative;
+z-index: 2;
+}
+.hero-eyebrow {
+font-size: 0.65rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 28px;
+opacity: 0;
+animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(3.5rem, 6vw, 6rem);
+line-height: 1.0;
+font-weight: 300;
+color: var(–espresso);
+margin-bottom: 32px;
+opacity: 0;
+animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero-title em {
+font-style: italic;
+color: var(–mocha);
+}
+.hero-sub {
+font-size: 0.9rem;
+line-height: 1.9;
+color: var(–text-soft);
+max-width: 400px;
+margin-bottom: 48px;
+opacity: 0;
+animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-cta {
+display: inline-block;
+padding: 16px 40px;
+border: 1px solid var(–espresso);
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–espresso);
+text-decoration: none;
+transition: all 0.3s;
+opacity: 0;
+animation: fadeUp 0.8s 0.8s forwards;
+position: relative;
+overflow: hidden;
+}
+.hero-cta::before {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: var(–espresso);
+transform: scaleX(0);
+transform-origin: left;
+transition: transform 0.3s ease;
+}
+.hero-cta span { position: relative; z-index: 1; transition: color 0.3s; }
+.hero-cta:hover::before { transform: scaleX(1); }
+.hero-cta:hover span { color: var(–cream); }
+
+.hero-right {
+position: relative;
+overflow: hidden;
+opacity: 0;
+animation: fadeIn 1.2s 0.3s forwards;
+}
+.hero-visual {
+position: absolute;
+inset: 0;
+background: linear-gradient(135deg, var(–sand) 0%, var(–warm) 40%, var(–gold-light) 100%);
+}
+.hero-visual::after {
+content: ‘’;
+position: absolute;
+inset: 0;
+background: url(“data:image/svg+xml,%3Csvg width=‘60’ height=‘60’ viewBox=‘0 0 60 60’ xmlns=‘http://www.w3.org/2000/svg’%3E%3Cg fill=‘none’ fill-rule=‘evenodd’%3E%3Cg fill=’%23B08D72’ fill-opacity=‘0.08’%3E%3Cpath d=‘M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z’/%3E%3C/g%3E%3C/g%3E%3C/svg%3E”);
+}
+.hero-ornament {
+position: absolute;
+bottom: 80px;
+left: 50%;
+transform: translateX(-50%);
+width: 200px;
+height: 200px;
+border: 1px solid rgba(176,141,114,0.3);
+border-radius: 50%;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+.hero-ornament::before {
+content: ‘’;
+position: absolute;
+width: 160px;
+height: 160px;
+border: 1px solid rgba(176,141,114,0.2);
+border-radius: 50%;
+}
+.hero-ornament-inner {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 3rem;
+color: var(–mocha);
+opacity: 0.6;
+}
+.hero-badge {
+position: absolute;
+top: 40%;
+right: 40px;
+width: 110px;
+height: 110px;
+border-radius: 50%;
+background: var(–espresso);
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+text-align: center;
+animation: rotate 20s linear infinite;
+}
+.hero-badge-text {
+font-size: 0.5rem;
+letter-spacing: 0.15em;
+text-transform: uppercase;
+color: var(–gold-light);
+line-height: 1.8;
+}
+@keyframes rotate { to { transform: rotate(360deg); } }
+.hero-line {
+position: absolute;
+top: 50%;
+left: 0;
+width: 60px;
+height: 1px;
+background: var(–sand);
+}
+
+/* ── QUOTE BAND ── */
+.quote-band {
+background: var(–espresso);
+padding: 60px 80px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.quote-band::before {
+content: ‘❝’;
+position: absolute;
+left: 60px;
+top: 20px;
+font-size: 8rem;
+color: var(–mocha);
+opacity: 0.15;
+font-family: ‘Cormorant Garamond’, serif;
+line-height: 1;
+}
+.quote-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(1.4rem, 3vw, 2.2rem);
+font-style: italic;
+color: var(–gold-light);
+line-height: 1.5;
+max-width: 700px;
+margin: 0 auto 16px;
+}
+.quote-author {
+font-size: 0.65rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–mocha);
+}
+
+/* ── SOCIAL PROOF ── */
+.proof-strip {
+background: var(–warm);
+border-top: 1px solid var(–sand);
+border-bottom: 1px solid var(–sand);
+padding: 32px 80px;
+display: flex;
+justify-content: center;
+gap: 80px;
+}
+.proof-item {
+text-align: center;
+}
+.proof-number {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2.5rem;
+font-weight: 300;
+color: var(–espresso);
+line-height: 1;
+display: block;
+}
+.proof-label {
+font-size: 0.6rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+color: var(–text-soft);
+margin-top: 4px;
+display: block;
+}
+
+/* ── SECTION HEADER ── */
+.section-header {
+text-align: center;
+padding: 80px 80px 24px;
+}
+.section-eyebrow {
+font-size: 0.65rem;
+letter-spacing: 0.35em;
+text-transform: uppercase;
+color: var(–gold);
+display: block;
+margin-bottom: 16px;
+}
+.section-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(2rem, 4vw, 3.5rem);
+font-weight: 300;
+color: var(–espresso);
+line-height: 1.15;
+}
+.section-title em { font-style: italic; color: var(–mocha); }
+.section-divider {
+width: 60px;
+height: 1px;
+background: linear-gradient(to right, transparent, var(–gold), transparent);
+margin: 24px auto;
+}
+.section-desc {
+font-size: 0.9rem;
+color: var(–text-soft);
+max-width: 500px;
+margin: 0 auto;
+line-height: 1.8;
+padding-bottom: 24px;
+}
+
+/* ── SERVICE CATEGORIES ── */
+.categories {
+display: flex;
+justify-content: center;
+gap: 0;
+padding: 0 80px 60px;
+}
+.cat-btn {
+padding: 16px 48px;
+border: 1px solid var(–sand);
+background: transparent;
+font-family: ‘Jost’, sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–text-soft);
+cursor: pointer;
+transition: all 0.25s;
+position: relative;
+}
+.cat-btn:first-child { border-right: none; }
+.cat-btn.active {
+background: var(–espresso);
+color: var(–cream);
+border-color: var(–espresso);
+}
+
+/* ── SERVICES GRID ── */
+.services-section { padding: 0 80px 100px; }
+.services-grid {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+gap: 2px;
+background: var(–sand);
+border: 1px solid var(–sand);
+}
+.service-card {
+background: var(–cream);
+padding: 40px 36px;
+cursor: pointer;
+transition: background 0.25s;
+position: relative;
+overflow: hidden;
+}
+.service-card::after {
+content: ‘’;
+position: absolute;
+bottom: 0; left: 0;
+width: 0; height: 2px;
+background: var(–gold);
+transition: width 0.35s ease;
+}
+.service-card:hover { background: var(–warm); }
+.service-card:hover::after { width: 100%; }
+.service-card:hover .card-arrow { transform: translateX(4px); opacity: 1; }
+.card-icon {
+font-size: 1.6rem;
+margin-bottom: 20px;
+display: block;
+}
+.card-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.3rem;
+font-weight: 400;
+color: var(–espresso);
+margin-bottom: 8px;
+line-height: 1.2;
+}
+.card-brief {
+font-size: 0.75rem;
+color: var(–text-soft);
+line-height: 1.7;
+margin-bottom: 24px;
+}
+.card-price-row {
+display: flex;
+align-items: baseline;
+justify-content: space-between;
+}
+.card-price {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.8rem;
+font-weight: 300;
+color: var(–espresso);
+}
+.card-price span { font-size: 1rem; }
+.card-arrow {
+font-size: 0.8rem;
+color: var(–mocha);
+opacity: 0.4;
+transition: all 0.25s;
+}
+
+/* ── MODAL ── */
+.modal-overlay {
+position: fixed;
+inset: 0;
+background: rgba(42,20,10,0.6);
+backdrop-filter: blur(8px);
+z-index: 1000;
+display: none;
+align-items: center;
+justify-content: center;
+padding: 24px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+background: var(–cream);
+max-width: 640px;
+width: 100%;
+max-height: 88vh;
+overflow-y: auto;
+position: relative;
+animation: modalIn 0.35s cubic-bezier(.25,.46,.45,.94) forwards;
+}
+@keyframes modalIn {
+from { opacity: 0; transform: translateY(30px) scale(0.97); }
+to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.modal-header {
+background: var(–espresso);
+padding: 48px 48px 40px;
+position: relative;
+}
+.modal-close {
+position: absolute;
+top: 24px; right: 24px;
+width: 36px; height: 36px;
+border: 1px solid rgba(255,255,255,0.2);
+background: transparent;
+color: var(–cream);
+font-size: 1rem;
+cursor: pointer;
+display: flex; align-items: center; justify-content: center;
+transition: background 0.2s;
+}
+.modal-close:hover { background: rgba(255,255,255,0.1); }
+.modal-icon { font-size: 2rem; display: block; margin-bottom: 16px; }
+.modal-title {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 2rem;
+font-weight: 300;
+color: var(–cream);
+margin-bottom: 8px;
+line-height: 1.2;
+}
+.modal-price-tag {
+display: inline-block;
+padding: 8px 20px;
+background: var(–gold);
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.4rem;
+color: var(–espresso);
+margin-top: 12px;
+}
+.modal-body { padding: 40px 48px 48px; }
+.modal-desc {
+font-size: 0.85rem;
+line-height: 1.9;
+color: var(–text-soft);
+margin-bottom: 36px;
+padding-bottom: 36px;
+border-bottom: 1px solid var(–sand);
+}
+.faq-title {
+font-size: 0.6rem;
+letter-spacing: 0.3em;
+text-transform: uppercase;
+color: var(–gold);
+margin-bottom: 20px;
+}
+.faq-item {
+margin-bottom: 4px;
+border: 1px solid var(–sand);
+}
+.faq-q {
+width: 100%;
+text-align: left;
+padding: 18px 24px;
+background: transparent;
+border: none;
+font-family: ‘Jost’, sans-serif;
+font-size: 0.8rem;
+font-weight: 400;
+color: var(–espresso);
+cursor: pointer;
+display: flex;
+justify-content: space-between;
+align-items: center;
+transition: background 0.2s;
+gap: 16px;
+}
+.faq-q:hover { background: var(–warm); }
+.faq-q.open { background: var(–warm); }
+.faq-chevron {
+font-size: 0.6rem;
+color: var(–mocha);
+transition: transform 0.25s;
+flex-shrink: 0;
+}
+.faq-q.open .faq-chevron { transform: rotate(180deg); }
+.faq-a {
+font-size: 0.8rem;
+line-height: 1.8;
+color: var(–text-soft);
+padding: 0 24px;
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.35s ease, padding 0.25s;
+}
+.faq-a.open {
+max-height: 300px;
+padding: 4px 24px 20px;
+}
+.modal-cta-row {
+margin-top: 40px;
+padding-top: 32px;
+border-top: 1px solid var(–sand);
+display: flex;
+gap: 16px;
+}
+.btn-primary {
+flex: 1;
+padding: 16px 24px;
+background: var(–espresso);
+color: var(–cream);
+border: none;
+font-family: ‘Jost’, sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+cursor: pointer;
+transition: background 0.25s;
+}
+.btn-primary:hover { background: var(–dark-mocha); }
+.btn-secondary {
+flex: 1;
+padding: 16px 24px;
+background: transparent;
+color: var(–espresso);
+border: 1px solid var(–espresso);
+font-family: ‘Jost’, sans-serif;
+font-size: 0.7rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+cursor: pointer;
+transition: all 0.25s;
+}
+.btn-secondary:hover { background: var(–espresso); color: var(–cream); }
+
+/* ── WHY US ── */
+.why-section {
+background: var(–espresso);
+padding: 100px 80px;
+}
+.why-grid {
+display: grid;
+grid-template-columns: repeat(4, 1fr);
+gap: 1px;
+background: rgba(176,141,114,0.2);
+margin-top: 60px;
+border: 1px solid rgba(176,141,114,0.2);
+}
+.why-item {
+padding: 48px 36px;
+background: var(–espresso);
+text-align: center;
+transition: background 0.25s;
+}
+.why-item:hover { background: rgba(176,141,114,0.08); }
+.why-icon {
+font-size: 2rem;
+display: block;
+margin-bottom: 20px;
+}
+.why-name {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.2rem;
+color: var(–gold-light);
+margin-bottom: 12px;
+}
+.why-desc {
+font-size: 0.75rem;
+color: rgba(232,213,163,0.55);
+line-height: 1.8;
+}
+.why-section .section-eyebrow { color: var(–gold); }
+.why-section .section-title { color: var(–cream); }
+.why-section .section-title em { color: var(–gold-light); }
+.why-section .section-divider { background: linear-gradient(to right, transparent, var(–gold), transparent); }
+
+/* ── TESTIMONIALS ── */
+.testimonials-section { padding: 100px 80px; background: var(–warm); }
+.testimonials-grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 2px;
+background: var(–sand);
+margin-top: 60px;
+}
+.testimonial-card {
+background: var(–warm);
+padding: 40px 36px;
+transition: background 0.2s;
+}
+.testimonial-card:hover { background: var(–cream); }
+.stars {
+color: var(–gold);
+font-size: 0.8rem;
+letter-spacing: 3px;
+display: block;
+margin-bottom: 20px;
+}
+.t-text {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.1rem;
+font-style: italic;
+color: var(–espresso);
+line-height: 1.7;
+margin-bottom: 24px;
+}
+.t-author {
+font-size: 0.65rem;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+color: var(–mocha);
+}
+
+/* ── BOOKING CTA ── */
+.booking-section {
+padding: 120px 80px;
+text-align: center;
+background: var(–cream);
+position: relative;
+overflow: hidden;
+}
+.booking-bg-text {
+position: absolute;
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 20vw;
+font-style: italic;
+color: var(–sand);
+top: 50%;
+left: 50%;
+transform: translate(-50%, -50%);
+white-space: nowrap;
+pointer-events: none;
+z-index: 0;
+line-height: 1;
+}
+.booking-inner { position: relative; z-index: 1; }
+.booking-section .section-title { font-size: clamp(2rem, 5vw, 4rem); }
+.booking-phone {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: clamp(1.5rem, 3vw, 2.5rem);
+color: var(–mocha);
+margin: 24px 0;
+display: block;
+letter-spacing: 0.05em;
+}
+.booking-btn {
+display: inline-block;
+padding: 20px 60px;
+background: var(–espresso);
+color: var(–cream);
+font-size: 0.7rem;
+letter-spacing: 0.25em;
+text-transform: uppercase;
+text-decoration: none;
+font-family: ‘Jost’, sans-serif;
+transition: background 0.25s;
+margin-top: 16px;
+}
+.booking-btn:hover { background: var(–dark-mocha); }
+
+/* ── FOOTER ── */
+footer {
+background: var(–espresso);
+padding: 48px 80px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+border-top: 1px solid rgba(176,141,114,0.2);
+}
+.footer-logo {
+font-family: ‘Cormorant Garamond’, serif;
+font-size: 1.2rem;
+letter-spacing: 0.2em;
+color: var(–gold-light);
+}
+.footer-copy {
+font-size: 0.65rem;
+color: rgba(232,213,163,0.35);
+letter-spacing: 0.1em;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(24px); }
+to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+.reveal {
+opacity: 0;
+transform: translateY(30px);
+transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+opacity: 1;
+transform: translateY(0);
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 900px) {
+nav { padding: 20px 24px; }
+.nav-links { display: none; }
+.hero { grid-template-columns: 1fr; min-height: auto; }
+.hero-left { padding: 120px 32px 60px; }
+.hero-right { height: 300px; }
+.section-header { padding: 60px 32px 24px; }
+.categories { padding: 0 32px 40px; flex-wrap: wrap; }
+.cat-btn { flex: 1; padding: 14px 20px; }
+.services-section { padding: 0 32px 60px; }
+.quote-band { padding: 40px 32px; }
+.proof-strip { padding: 24px 32px; gap: 32px; }
+.why-section { padding: 60px 32px; }
+.why-grid { grid-template-columns: repeat(2, 1fr); }
+.testimonials-section { padding: 60px 32px; }
+.testimonials-grid { grid-template-columns: 1fr; }
+.booking-section { padding: 80px 32px; }
+footer { padding: 32px 24px; flex-direction: column; gap: 12px; text-align: center; }
+.modal { max-height: 95vh; }
+.modal-header { padding: 36px 28px 28px; }
+.modal-body { padding: 28px 28px 36px; }
+.modal-cta-row { flex-direction: column; }
+body { cursor: auto; }
+#cursor, #cursor-ring { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+
+<nav>
+  <span class="nav-logo">Studio Calulu</span>
+  <ul class="nav-links">
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#nosotras">Por qué elegirnos</a></li>
+    <li><a href="#reservar">Reservar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+
+<section class="hero" id="inicio">
+  <div class="hero-left">
+    <span class="hero-eyebrow">✦ Studio Calulu — Cejas & Pestañas · Servicio a Domicilio</span>
+    <h1 class="hero-title">
+      Tu mirada<br>
+      merece ser<br>
+      <em>extraordinaria</em>
+    </h1>
+    <p class="hero-sub">
+      Porque los pequeños detalles cambian todo. Vengo hasta donde estás tú — sin desplazamientos, sin esperas, sin estrés. Solo tú, tu comodidad y una mirada que te enamora cada mañana.
+    </p>
+    <a href="#servicios" class="hero-cta"><span>Descubrir servicios</span></a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual"></div>
+    <div class="hero-ornament">
+      <span class="hero-ornament-inner">✦</span>
+    </div>
+    <div class="hero-badge">
+      <span class="hero-badge-text">A<br>domicilio<br>·<br>Certificada<br>·<br>Experta</span>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+
+<div class="quote-band">
+  <p class="quote-text">«La belleza empieza en el momento en que decides ser tú misma»</p>
+  <span class="quote-author">— Coco Chanel</span>
+</div>
+
+<!-- PROOF -->
+
+<div class="proof-strip reveal">
+  <div class="proof-item">
+    <span class="proof-number">500+</span>
+    <span class="proof-label">Clientas en casa</span>
+  </div>
+  <div class="proof-item">
+    <span class="proof-number">98%</span>
+    <span class="proof-label">Repiten tratamiento</span>
+  </div>
+  <div class="proof-item">
+    <span class="proof-number">5★</span>
+    <span class="proof-label">Valoración media</span>
+  </div>
+  <div class="proof-item">
+    <span class="proof-number">100%</span>
+    <span class="proof-label">Servicio a domicilio</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+
+<section id="servicios">
+  <div class="section-header reveal">
+    <span class="section-eyebrow">✦ Nuestros servicios</span>
+    <h2 class="section-title">Elige tu <em>tratamiento</em></h2>
+    <div class="section-divider"></div>
+    <p class="section-desc">Todos los tratamientos se realizan en la comodidad de tu hogar. Toca cualquier servicio para ver el precio, descripción completa y preguntas frecuentes.</p>
+  </div>
+
+  <div class="categories reveal">
+    <button class="cat-btn active" onclick="filterServices('all')">Todo</button>
+    <button class="cat-btn" onclick="filterServices('cejas')">Cejas</button>
+    <button class="cat-btn" onclick="filterServices('pestanas')">Pestañas</button>
+  </div>
+
+  <div class="services-section">
+    <div class="services-grid" id="servicesGrid">
+      <!-- cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+
+<section class="why-section" id="nosotras">
+  <div class="section-header" style="padding:0 0 0 0">
+    <span class="section-eyebrow">✦ Por qué elegirnos</span>
+    <h2 class="section-title">Lo que nos hace <em>diferentes</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="why-grid reveal">
+    <div class="why-item">
+      <span class="why-icon">🏠</span>
+      <div class="why-name">100% a Domicilio</div>
+      <p class="why-desc">Voy hasta tu casa con todo el material necesario. Sin atascos, sin aparcar, sin esperas. Tú solo abre la puerta y relájate.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">🎓</span>
+      <div class="why-name">Formación Certificada</div>
+      <p class="why-desc">Técnicas actualizadas y certificadas en los mejores centros de formación del sector.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">🧴</span>
+      <div class="why-name">Productos Premium</div>
+      <p class="why-desc">Solo trabajo con las mejores marcas del mercado para garantizar resultados óptimos y total seguridad.</p>
+    </div>
+    <div class="why-item">
+      <span class="why-icon">💛</span>
+      <div class="why-name">Atención Personalizada</div>
+      <p class="why-desc">Al ser servicio a domicilio, tienes mi atención al 100%. Sin distracciones, sin prisas. Solo para ti.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="testimonials-section">
+  <div class="section-header reveal" style="padding-top:0">
+    <span class="section-eyebrow">✦ Opiniones</span>
+    <h2 class="section-title">Lo que dicen <em>ellas</em></h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="testimonials-grid reveal">
+    <div class="testimonial-card">
+      <span class="stars">★★★★★</span>
+      <p class="t-text">«El laminado de cejas fue un antes y un después. Y encima viene a casa, no hay excusa para no cuidarse. Resultado 10/10.»</p>
+      <span class="t-author">— Laura M.</span>
+    </div>
+    <div class="testimonial-card">
+      <span class="stars">★★★★★</span>
+      <p class="t-text">«Me hice el lifting de pestañas en el sofá de mi casa. Sin salir, sin perder tiempo. El resultado es espectacular y dura semanas.»</p>
+      <span class="t-author">— Sofía R.</span>
+    </div>
+    <div class="testimonial-card">
+      <span class="stars">★★★★★</span>
+      <p class="t-text">«El diseño de cejas que me hizo es exactamente lo que buscaba. Muy profesional, viene con todo listo y en mi propia casa me siento como en un spa.»</p>
+      <span class="t-author">— Carmen L.</span>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING CTA -->
+
+<section class="booking-section" id="reservar">
+  <div class="booking-bg-text">Belleza</div>
+  <div class="booking-inner reveal">
+    <div class="section-header" style="padding:0 0 0 0">
+      <span class="section-eyebrow">✦ Reservas</span>
+      <h2 class="section-title">¿Lista para <em>transformar</em><br>tu mirada?</h2>
+      <div class="section-divider"></div>
+    </div>
+    <p style="color:var(--text-soft);font-size:0.9rem;line-height:1.8;max-width:440px;margin:0 auto 8px;">Escríbeme por WhatsApp, me dices tu dirección y acordamos día y hora. Llego con todo lo necesario — tú solo tienes que estar cómoda en casa.</p>
+    <a href="https://wa.me/34624378968" target="_blank" class="booking-btn">Reservar por WhatsApp ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+  <span class="footer-logo">Studio Calulu</span>
+  <span class="footer-copy">© 2025 · Todos los derechos reservados</span>
+</footer>
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <span class="modal-icon" id="mIcon"></span>
+      <h2 class="modal-title" id="mTitle"></h2>
+      <div class="modal-price-tag" id="mPrice"></div>
+    </div>
+    <div class="modal-body">
+      <p class="modal-desc" id="mDesc"></p>
+      <p class="faq-title">Preguntas frecuentes</p>
+      <div id="mFaq"></div>
+      <div class="modal-cta-row">
+        <button class="btn-primary" onclick="bookWhatsApp()">Reservar ahora</button>
+        <button class="btn-secondary" onclick="closeModal()">Seguir viendo</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── CURSOR ──
+  const cur = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function animate() {
+    rx += (mx - rx) * 0.18;
+    ry += (my - ry) * 0.18;
+    cur.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+    ring.style.transform = `translate(${rx - 18}px, ${ry - 18}px)`;
+    requestAnimationFrame(animate);
+  })();
+  document.querySelectorAll('button, a, .service-card, .cat-btn').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cur.style.width = '16px'; cur.style.height = '16px';
+      ring.style.width = '52px'; ring.style.height = '52px';
+      ring.style.borderColor = 'var(--gold)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cur.style.width = '10px'; cur.style.height = '10px';
+      ring.style.width = '36px'; ring.style.height = '36px';
+      ring.style.borderColor = 'var(--mocha)';
+    });
+  });
+
+  // ── SERVICES DATA ──
+  const services = [
+    {
+      id: 1, cat: 'cejas',
+      icon: '✦', name: 'Depilación de Cejas', price: '8€',
+      brief: 'Diseño y limpieza básica para cejas perfectamente definidas.',
+      desc: 'Servicio de depilación profesional a domicilio que elimina el vello no deseado alrededor de las cejas mediante cera o pinza, respetando al máximo la forma natural y potenciando la arquitectura de tu rostro. Todo el material lo llevo yo — tú solo tienes que sentarte y dejarte hacer.',
+      faqs: [
+        { q: '¿Qué técnica se utiliza?', a: 'Utilizamos cera o pinza según tu tipo de piel y preferencias. La cera es ideal para retirar mayor cantidad de vello a la vez; la pinza para perfilar y afinar el acabado con máxima precisión.' },
+        { q: '¿Cuánto tiempo dura el servicio?', a: 'Aproximadamente 15-20 minutos. Es un servicio rápido y muy efectivo, ideal para hacerlo en casa sin perder tiempo.' },
+        { q: '¿Duele mucho?', a: 'La sensación es mínima. La cera es rápida y efectiva; la pinza es más lenta pero prácticamente indolora. Lo adaptamos a tu tolerancia.' },
+        { q: '¿Cada cuánto debo repetirlo?', a: 'Se recomienda cada 3-4 semanas para mantener la forma siempre definida.' },
+        { q: '¿Qué cuidados debo tener después?', a: 'Evita aplicar maquillaje durante 2-3 horas. No toques la zona con las manos y aplica un poco de aloe vera si notas rojez.' },
+        { q: '¿Necesito preparar algo en casa?', a: 'Nada. Yo llego con todo el material necesario. Solo necesitas un espacio con buena luz natural o artificial donde puedas sentarte o tumbarte cómodamente.' },
+      ]
+    },
+    {
+      id: 2, cat: 'cejas',
+      icon: '✦', name: 'Laminado de Cejas', price: '30€',
+      brief: 'El tratamiento estrella para cejas perfectas sin maquillaje.',
+      desc: 'El laminado de cejas es el tratamiento más demandado del momento y lo llevo directamente a tu casa. Reestructura, fija y nutre el vello de las cejas para mantenerlas peinadas, voluminosas y en la dirección perfecta durante semanas. Ideal para cejas con poco volumen, asimétricas o difíciles de peinar. Sin salir de casa, sin perder tiempo.',
+      faqs: [
+        { q: '¿Qué es exactamente el laminado?', a: 'Es un tratamiento que aplica productos que rompen los enlaces del vello para moldearlo en la dirección deseada, y luego los fija permanentemente. El resultado es una ceja "brushed up" con aspecto natural y voluminoso.' },
+        { q: '¿Cuánto tiempo dura el resultado?', a: 'El resultado dura entre 6 y 8 semanas dependiendo del tipo de vello y los cuidados posteriores.' },
+        { q: '¿Cuánto dura la sesión?', a: 'Entre 45 y 60 minutos. Incluye la aplicación del tratamiento, el fijado y el acabado final. Perfectos para hacerlos en casa sin interrupciones.' },
+        { q: '¿Se puede combinar con tinte?', a: 'Sí, y de hecho es muy recomendable. Combinado con tinte los resultados son espectaculares y la definición es máxima.' },
+        { q: '¿Qué cuidados necesito después?', a: 'Las primeras 24 horas: no mojar las cejas, no aplicar productos y no frotar la zona. A partir del día 2 puedes usar aceite de ricino o sérum para mantener la hidratación del vello.' },
+        { q: '¿Necesito preparar algo en casa antes de la visita?', a: 'Solo asegúrate de tener buena iluminación y poder sentarte o tumbarte cómodamente. Yo llego con todo el material, los productos y las herramientas necesarias.' },
+      ]
+    },
+    {
+      id: 3, cat: 'cejas',
+      icon: '✦', name: 'Depilación + Diseño + Tinte', price: '18€',
+      brief: 'El pack completo para unas cejas perfectamente definidas.',
+      desc: 'El tratamiento integral para cejas, ahora a domicilio. Incluye diseño personalizado según la morfología de tu rostro, depilación con cera o pinza de forma precisa, y tinte para dar intensidad y definición. El resultado es una ceja perfecta, simétrica y muy definida sin necesidad de maquillaje adicional. Todo en la comodidad de tu casa.',
+      faqs: [
+        { q: '¿Cómo se diseña la ceja perfecta para mí?', a: 'Antes de comenzar se estudia la morfología del rostro, la distancia entre los ojos y los puntos clave del arco. El diseño se personaliza para que la ceja potencie y equilibre tus rasgos naturales.' },
+        { q: '¿Qué técnica de depilación se usa?', a: 'Utilizamos cera o pinza según tu tipo de piel. La cera para retirar el vello de forma eficiente; la pinza para el acabado y perfilado de precisión.' },
+        { q: '¿Cuánto dura la sesión?', a: 'Entre 30 y 45 minutos. Es el tratamiento completo de cejas más eficiente, ideal para hacerlo en casa sin perder tiempo.' },
+        { q: '¿Cuánto dura el tinte?', a: 'El tinte de cejas dura entre 3 y 4 semanas en el vello, y entre 1 y 2 semanas en la piel (la parte teñida que no tiene vello).' },
+        { q: '¿Es dañino el tinte para las cejas?', a: 'No. Utilizamos tintes específicos para la zona facial, mucho más delicados que los tintes capilares y formulados para pieles sensibles.' },
+        { q: '¿Cuidados post-tratamiento?', a: 'Evitar agua en la zona 12 horas, no usar maquillaje ni productos sobre las cejas el mismo día. No exfoliar la zona hasta pasada una semana.' },
+      ]
+    },
+    {
+      id: 4, cat: 'cejas',
+      icon: '✦', name: 'Tinte de Cejas', price: '15€',
+      brief: 'Intensidad y definición para tu mirada en minutos.',
+      desc: 'El tinte de cejas es el tratamiento más rápido para definir, rellenar visualmente y dar vida a unas cejas sin color o poco definidas. Ideal para aclarar la rutina de maquillaje diaria.',
+      faqs: [
+        { q: '¿En qué consiste el proceso?', a: 'Se aplica el tinte sobre el vello y la piel alrededor de la ceja durante unos minutos. Al retirar, el resultado es una ceja más oscura, definida y con más volumen visual.' },
+        { q: '¿Cuánto tiempo dura el servicio?', a: 'Solo 20-25 minutos. Uno de los tratamientos más rápidos con mejor relación resultado/tiempo.' },
+        { q: '¿Durante cuánto tiempo se mantiene?', a: 'En el vello entre 3 y 4 semanas. En la piel el efecto se va más rápido, normalmente en 1-2 semanas.' },
+        { q: '¿Es compatible con el laminado?', a: 'Totalmente. Es más, si quieres resultados premium, el laminado + tinte es la combinación ideal.' },
+        { q: '¿Tengo que hacer algo especial antes de la cita?', a: 'Llega sin maquillaje en la zona de cejas. No es necesaria ninguna otra preparación previa.' },
+      ]
+    },
+    {
+      id: 5, cat: 'pestanas',
+      icon: '✦', name: 'Lifting de Pestañas', price: '37€',
+      brief: 'Pestañas curvadas y abiertas de forma natural, sin extensiones.',
+      desc: 'El lifting de pestañas es el tratamiento estrella para quienes quieren pestañas que parezcan rizadas y largas de forma completamente natural. Se curvan permanentemente usando una varilla adaptada a tus pestañas naturales, consiguiendo un efecto espectacular que abre la mirada.',
+      faqs: [
+        { q: '¿En qué consiste el lifting?', a: 'Se colocan las pestañas sobre una varilla de silicona y se aplican dos lociones que primero abren y moldean la pestaña, y luego la fijan en esa posición curva permanentemente.' },
+        { q: '¿Cuánto dura el resultado?', a: 'Entre 6 y 8 semanas, que es el ciclo natural de renovación de la pestaña.' },
+        { q: '¿Cuánto dura la sesión?', a: 'Aproximadamente 60 minutos. Es fundamental mantener los ojos cerrados durante todo el proceso.' },
+        { q: '¿Puedo usar rímel después?', a: 'Sí, perfectamente. De hecho el lifting potencia mucho el efecto del rímel. Las primeras 24 horas es mejor no usarlo.' },
+        { q: '¿Qué cuidados necesito?', a: 'Las primeras 24-48 horas: no mojar los ojos, no frotar, no usar máscara de pestañas ni aplicar productos. Después puedes hacer vida normal.' },
+        { q: '¿Se daña la pestaña natural?', a: 'No, cuando se realiza correctamente el lifting no daña la pestaña. Usamos productos de alta calidad formulados específicamente para la zona ocular.' },
+      ]
+    },
+    {
+      id: 6, cat: 'pestanas',
+      icon: '✦', name: 'Lifting + Tinte Pestañas', price: '45€',
+      brief: 'El pack completo para una mirada espectacular sin esfuerzo.',
+      desc: 'La combinación perfecta: el lifting da la curva y apertura de mirada, y el tinte añade la intensidad y el efecto de rímel permanente. Es nuestro tratamiento más solicitado y el que consigue resultados más impresionantes.',
+      faqs: [
+        { q: '¿Qué tiene de especial esta combinación?', a: 'El lifting curva permanentemente la pestaña y el tinte la oscurece hasta la raíz. El resultado es una mirada dramática y natural a la vez, sin necesidad de ningún maquillaje.' },
+        { q: '¿En qué orden se aplican?', a: 'Primero el lifting para moldear la curva, y a continuación el tinte mientras la pestaña está perfectamente posicionada para un resultado óptimo.' },
+        { q: '¿Cuánto dura la sesión?', a: 'Entre 70 y 90 minutos. Un poco más que el lifting solo por el tiempo de aplicación y posado del tinte.' },
+        { q: '¿Cuánto dura el resultado?', a: 'La curva dura 6-8 semanas. El color del tinte dura 4-6 semanas dependiendo del tipo de pestaña.' },
+        { q: '¿Es apto para portadoras de lentillas?', a: 'Sí, pero se recomienda retirarlas antes del servicio y llevar las gafas ese día para mayor comodidad.' },
+        { q: '¿Cuidados posteriores?', a: '48 horas sin mojar los ojos, sin máscara de pestañas, sin frotar la zona. Usar aceite de argán o sérum nutritivo después de las 48 horas para mantener las pestañas hidratadas.' },
+      ]
+    },
+    {
+      id: 7, cat: 'pestanas',
+      icon: '✦', name: 'Tinte de Pestañas', price: '12€',
+      brief: 'Intensidad y definición sin rímel durante semanas.',
+      desc: 'El tinte de pestañas es el tratamiento más rápido para conseguir una mirada definida sin necesidad de rímel. Ideal para actividades deportivas, piscina, viajes o simplemente para simplificar la rutina de maquillaje.',
+      faqs: [
+        { q: '¿En qué consiste el proceso?', a: 'Se aplica un tinte específico para la zona ocular sobre las pestañas durante unos minutos. Al retirar, las pestañas quedan oscuras desde la raíz, con efecto de rímel natural.' },
+        { q: '¿Cuánto dura el servicio?', a: 'Unos 25-30 minutos. Ideal para hacerlo en la hora de comer.' },
+        { q: '¿Cuánto tiempo dura el resultado?', a: 'Entre 4 y 6 semanas dependiendo del ciclo de renovación de tus pestañas y el cuidado posterior.' },
+        { q: '¿Es seguro en la zona ocular?', a: 'Sí. Utilizamos tintes certificados y específicamente formulados para la zona periocular, sometidos a prueba oftalmológica.' },
+        { q: '¿Qué cuidados necesito?', a: 'Las primeras 12 horas evitar mojar los ojos y no usar máscara de pestañas. Después puedes hacer vida completamente normal.' },
+      ]
+    },
+    {
+      id: 8, cat: 'pestanas',
+      icon: '✦', name: 'Extensiones Pestañas (Manojitos)', price: 'Desde 20€',
+      brief: 'Volumen y longitud espectacular con técnica de manojitos.',
+      desc: 'Las extensiones de pestañas con técnica de manojitos consiguen un volumen y longitud espectacular. Se aplican pequeños grupos de pestañas sintéticas sobre la pestaña natural para un resultado lleno y glamuroso. El precio final depende del relleno o colocación completa y del efecto deseado.',
+      faqs: [
+        { q: '¿Qué es la técnica de manojitos?', a: 'Los manojitos (o bouquets) son pequeños grupos de 3-6 pestañas sintéticas que se aplican sobre la pestaña natural con pegamento especial. Es más rápido que la técnica individual y con un resultado muy voluminoso.' },
+        { q: '¿Cuánto dura la sesión?', a: 'Entre 60 y 90 minutos para una colocación completa. Los rellenos suelen tardar 30-45 minutos.' },
+        { q: '¿Cuánto tiempo duran?', a: 'Con los cuidados adecuados, entre 3 y 4 semanas. Se recomienda hacer un relleno a las 2-3 semanas para mantener el efecto.' },
+        { q: '¿Daña mis pestañas naturales?', a: 'Cuando se aplican correctamente y se retiran con producto específico, no dañan la pestaña. Es importante no arrancarlas ni intentar quitarlas en casa.' },
+        { q: '¿Qué cuidados son imprescindibles?', a: 'No mojar en las primeras 24 horas. Evitar aceites cerca de los ojos (incluido desmaquillante oleoso). No frotar. No usar rímel de fibras. Cepillar suavemente con un espulié cada mañana.' },
+        { q: '¿Para qué tipo de ojo están recomendadas?', a: 'Son adaptables a cualquier tipo de ojo. Podemos personalizar la longitud, el rizo y el efecto (cat eye, doll eye, natural...) según lo que más te favorezca.' },
+      ]
+    },
+  ];
+
+  let currentFilter = 'all';
+  let currentService = null;
+
+  function renderServices() {
+    const grid = document.getElementById('servicesGrid');
+    const filtered = currentFilter === 'all' ? services : services.filter(s => s.cat === currentFilter);
+    grid.innerHTML = filtered.map(s => `
+      <div class="service-card" onclick="openModal(${s.id})">
+        <span class="card-icon">${s.icon}</span>
+        <div class="card-name">${s.name}</div>
+        <p class="card-brief">${s.brief}</p>
+        <div class="card-price-row">
+          <span class="card-price">${s.price}</span>
+          <span class="card-arrow">→</span>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  function filterServices(cat) {
+    currentFilter = cat;
+    document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    renderServices();
+  }
+
+  function openModal(id) {
+    const s = services.find(x => x.id === id);
+    currentService = s;
+    document.getElementById('mIcon').textContent = s.icon;
+    document.getElementById('mTitle').textContent = s.name;
+    document.getElementById('mPrice').textContent = s.price;
+    document.getElementById('mDesc').textContent = s.desc;
+    document.getElementById('mFaq').innerHTML = s.faqs.map((f, i) => `
+      <div class="faq-item">
+        <button class="faq-q" onclick="toggleFaq(${i}, this)">
+          ${f.q}
+          <span class="faq-chevron">▼</span>
+        </button>
+        <div class="faq-a" id="faq-a-${i}">${f.a}</div>
+      </div>
+    `).join('');
+    document.getElementById('modalOverlay').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  function closeModalOutside(e) {
+    if (e.target === document.getElementById('modalOverlay')) closeModal();
+  }
+
+  function toggleFaq(i, btn) {
+    const ans = document.getElementById('faq-a-' + i);
+    const isOpen = ans.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+    if (!isOpen) {
+      ans.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+
+  function bookWhatsApp() {
+    const msg = currentService ? `Hola! Quiero reservar una cita para: ${currentService.name} (${currentService.price})` : 'Hola! Quiero reservar una cita';
+    window.open(`https://wa.me/34624378968?text=${encodeURIComponent(msg)}`, '_blank');
+  }
+
+  // ── SCROLL REVEAL ──
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Init
+  renderServices();
+
+  // Re-observe after render
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  }, 100);
+</script>
+
+</body>
+</html>
